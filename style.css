@@ -1,0 +1,644 @@
+/* ---------------- Reset & Base ---------------- */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap");
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* ---------------- Variables ---------------- */
+:root {
+  --color-primary-dark: #1f2937; /* Dark text for headings */
+  --color-active-bg: #e0f2fe; /* Light blue for active states/buttons */
+  --color-text-muted: #6b7280;
+  --color-border: #e5e7eb;
+  --color-bg-light: #f9fafb; /* Light background */
+  --color-accent: #3b82f6; /* Primary blue color */
+
+  /* Additional colors for tags */
+  --color-high-priority: #f9a8d4; /* Pinkish for High Priority */
+  --color-low-priority: #d9f99d; /* Greenish for Low Priority */
+  --color-tag-text: #1f2937;
+
+  --font-sm: clamp(0.8rem, 1vw + 0.8rem, 0.875rem);
+  --font-base: clamp(1rem, 2vw + 1rem, 1.125rem);
+}
+
+/* ---------------- Layout ---------------- */
+body {
+  background: var(--color-bg-light);
+}
+
+.dashboard {
+  display: flex;
+  height: 100vh; /* fixed to screen height */
+  overflow: hidden;
+}
+
+/* ---------------- Sidebar (Desktop Base) ---------------- */
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: #fff;
+  border-right: 1px solid var(--color-border);
+  padding: 0px 24px;
+  min-width: 250px;
+  max-width: 250px;
+  height: 100%;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  color: var(--color-primary-dark);
+  margin: 24px 0;
+  position: relative;
+  padding: 0 12px;
+}
+
+.logo h2 {
+  font-weight: 600;
+  font-size: 20px;
+}
+
+/* Hidden by default, used only for tablet icon-only view */
+.logo-short {
+  display: none;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.menu-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.menu-item.active,
+.menu-item:hover {
+  background: var(--color-active-bg);
+  color: var(--color-primary-dark);
+}
+
+.menu-item.active span {
+  color: var(--color-accent);
+}
+
+/* Sidebar Sub-menu / Project Group */
+.menu-group {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--color-text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-top: 20px;
+  margin-bottom: 8px;
+  padding: 0 12px;
+}
+
+.menu-group .plus-icon {
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background 0.2s;
+}
+.menu-group .plus-icon:hover {
+  background: var(--color-border);
+}
+
+.sub-item {
+  padding-left: 30px; /* Indentation for sub-items */
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.color-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-left: -2px; /* Pull dot left to align text */
+  flex-shrink: 0;
+}
+
+.event-dot {
+  background: #f87171;
+}
+.breakfast-dot {
+  background: #34d399;
+}
+
+/* Help & Support Badge */
+.menu-item .badge {
+  background: var(--color-active-bg);
+  color: var(--color-accent);
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+  margin-left: auto;
+}
+
+.sidebar-bottom {
+  padding-top: 16px;
+  margin-bottom: 16px;
+}
+
+/* ---------------- Main Content ---------------- */
+.main-content {
+  flex: 1;
+  padding: 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  overflow-y: auto; /* Allows scrolling of content */
+}
+
+/* Topbar */
+.topbar {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  padding: 10px 20px;
+  border-radius: 12px;
+  border: 1px solid var(--color-border);
+}
+
+.topz {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 20px;
+}
+
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  max-width: 600px;
+  color: var(--color-text-muted);
+  font-size: 15px;
+}
+
+.search-bar input {
+  flex: 1;
+  border: none;
+  outline: none;
+  font-size: 14px;
+  color: var(--color-primary-dark);
+}
+
+.search-bar .command-icon {
+  font-size: 18px;
+  background: #f3f4f6;
+  padding: 4px 6px;
+  border-radius: 6px;
+  font-weight: 500;
+  margin-left: 10px;
+}
+
+.search-bar p {
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.new-project-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.new-project-btn:hover {
+  background: #2563eb;
+}
+
+.new-project-btn .dropdown-icon {
+  margin-left: 8px;
+}
+
+.profile-avatar img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.menu-kebab {
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+/* Planning Header (Tabs) */
+.planning-header {
+  display: flex;
+  align-items: center;
+  gap: 120px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+  justify-content: start;
+}
+
+.project-title {
+  display: flex;
+  align-items: center;
+  padding: 0px;
+  flex-wrap: nowrap;
+  width: fit-content;
+}
+
+.project-title h1 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+}
+
+.project-title span {
+  color: var(--color-text-muted);
+  font-size: 24px;
+}
+
+.tabs {
+  display: flex;
+  gap: 24px;
+}
+
+.tabs a {
+  text-decoration: none;
+  color: var(--color-text-muted);
+  font-weight: 500;
+  font-size: 14px;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.tabs a.active-tab {
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+/* Date Navigator */
+.date-navigator {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+
+.date-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.date-controls .arrow {
+  cursor: pointer;
+  color: var(--color-text-muted);
+}
+
+.today-tag {
+  background: var(--color-active-bg);
+  color: var(--color-accent);
+  padding: 4px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+}
+
+.plan-views a {
+  text-decoration: none;
+  color: var(--color-text-muted);
+  margin-left: 16px;
+}
+
+/* ---------------- Task Content ---------------- */
+.task-content {
+  gap: 20px;
+}
+
+.section-title {
+  color: var(--color-text-muted);
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+
+.task-card {
+  background: #fff;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  margin-bottom: 16px;
+  border: 1px solid var(--color-border);
+}
+
+.task-info-top {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.task-info-top p {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-primary-dark);
+}
+
+/* Custom Checkbox Style (Simple large one) */
+.task-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 6px;
+  cursor: pointer;
+  accent-color: var(--color-accent); /* changes checkbox color */
+}
+
+/* Priority & Metadata Tags */
+.tag {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: var(--color-tag-text);
+  white-space: nowrap;
+}
+
+.high-priority {
+  background: var(--color-high-priority);
+}
+
+.low-priority {
+  background: var(--color-low-priority);
+}
+
+.recipe-tag {
+  background: #e9d5ff; /* Purple */
+}
+
+.day-time-tag {
+  background: #bae6fd; /* Light Cyan */
+}
+
+.task-metadata {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-left: 32px; /* Align with text */
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.meta-item span {
+  font-size: 16px;
+}
+
+.more-options {
+  margin-left: auto;
+  cursor: pointer;
+}
+
+.need-input-btn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--color-accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-weight: 500;
+  font-size: 13px;
+  margin-left: auto;
+}
+
+/* Empty State */
+.empty-state {
+  padding: 20px;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-style: italic;
+  font-size: 14px;
+}
+
+/* ---------------- Responsive Styles (Preserved) ---------------- */
+
+.menu-checkbox {
+  /* Hides the actual checkbox input element */
+  display: none;
+}
+
+.menu-icon {
+  /* Hides the toggle icon by default (desktop view) */
+  display: none;
+  position: fixed;
+  top: 16px;
+  left: 16px;
+  background: var(--color-accent);
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 2000;
+  border: none;
+}
+
+/* 📱 Mobile View (Max-width: 768px): Collapsible Sidebar */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block; /* Show toggle icon */
+  }
+
+  .sidebar {
+    /* Hide sidebar off-screen by default */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 250px;
+    height: 100vh;
+    transform: translateX(-100%);
+    z-index: 1000;
+  }
+
+  /* When the checkbox is checked, slide the sidebar in */
+  .menu-checkbox:checked ~ .sidebar {
+    transform: translateX(0);
+  }
+
+  /* Add an overlay/lock screen effect when sidebar is open */
+  .menu-checkbox:checked ~ .main-content::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 900;
+  }
+
+  .main-content {
+    padding: 16px;
+  }
+
+  /* Topbar adjustments */
+  .topbar {
+    padding: 8px 12px;
+  }
+
+  .search-bar input,
+  .search-bar .command-icon,
+  .search-bar p {
+    display: none; /* Hide command input and F on mobile */
+  }
+
+  .new-project-btn {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+
+  .planning-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .tabs {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+  }
+
+  .date-navigator {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .plan-views a {
+    margin-left: 0;
+    margin-right: 16px;
+  }
+
+  /* Task card adjustment */
+  .task-info-top {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .task-info-top p {
+    width: 100%;
+    order: -1; /* Move task description to the top */
+  }
+
+  .need-input-btn {
+    margin-left: 0;
+  }
+
+  .task-metadata {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-left: 0;
+    justify-content: space-between;
+  }
+
+  .more-options {
+    margin-left: 0;
+  }
+}
+
+/* 💻 Tablet View (769px to 1024px): Icon-Only Sidebar */
+@media (min-width: 769px) and (max-width: 1024px) {
+  /* Sidebar width set to 15% as requested */
+  .sidebar {
+    min-width: unset;
+    max-width: 15%;
+    width: 15%;
+    padding: 1rem 0.5rem;
+  }
+
+  /* Hide the full logo text and show 'MM+' */
+  .logo h2 {
+    font-size: 0;
+    padding: 0;
+  }
+
+  .logo-short {
+    display: block;
+  }
+
+  /* Hide menu item text */
+  .menu-item {
+    justify-content: center;
+    padding: 10px 0;
+  }
+
+  .menu-item p {
+    display: none;
+  }
+
+  /* Hide project group title and badge */
+  .menu-group .group-title,
+  .badge,
+  .plus-icon {
+    display: none;
+  }
+
+  .sidebar-bottom {
+    border-top: none; /* Removed border in icon-only view */
+  }
+
+  /* Hide profile section elements that aren't icons */
+  .profile {
+    display: none; /* Image shows no profile at the bottom */
+  }
+}
